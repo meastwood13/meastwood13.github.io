@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Declutter</title>
+<style>
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; background: #EAEAE9; color: #1D1F22; font: 500 17px/1.4 -apple-system, system-ui, sans-serif; text-align: center; }
+  a { display: grid; place-items: center; width: 168px; height: 168px; border-radius: 50%; background: #FF6426; color: #1D1F22; font-size: 22px; font-weight: 600; text-decoration: none; }
+  a:focus-visible { outline: 3px solid #1D1F22; outline-offset: 4px; }
+  p { margin: 22px 0 0; color: #55585C; }
+</style>
+</head>
+<body>
+<main>
+  <!-- The name after "name=" must match the shortcut on the iPhone exactly -->
+  <a id="run" href="shortcuts://run-shortcut?name=Daily%20Declutter">Declutter</a>
+  <p>Tap if it doesn’t start by itself.</p>
+</main>
+<script>
+  // Start by itself only when the page is newly opened, not when an old tab reloads or comes back
+  const how = performance.getEntriesByType("navigation")[0]?.type;
+  if (how !== "reload" && how !== "back_forward") location.href = document.getElementById("run").href;
+</script>
+</body>
+</html>
